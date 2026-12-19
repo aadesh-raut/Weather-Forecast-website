@@ -12,7 +12,7 @@ def get_city(city):
     params = {
         "q" : city,
         "appid" : API_KEY,
-        "units" : "metrics"
+        "units" : "metric"
     }
 
     res = requests.get(url, params = params)
@@ -21,7 +21,8 @@ def get_city(city):
     print("Responce: ",res.json())
 
     if(res.status_code != 200):
-        return none
+        print("Error: ", res.json())
+        return None
     
     data = res.json()
 
@@ -32,7 +33,8 @@ def get_city(city):
             "Date_Time" : item["dt_txt"],
             "Temperature" : item["main"]["temp"],
             "Humidity" : item["main"]["humidity"],
-            "Feels_like" : item["main"]["feels_like"]
+            "Feels_Like" : item["main"]["feels_like"]
+            "Description" : item["weather"][0]["description"] 
         }
         Forecast_Data.append(forecast)
 
