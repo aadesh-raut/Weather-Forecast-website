@@ -10,6 +10,14 @@ const temperatureChart = document.getElementById("temperatureChart");
 
 const humidityChart = document.getElementById("humidityChart");
 
+const humiditySection = document.getElementById("humiditySection");
+
+const tempSection = document.getElementById("tempSection");
+
+const tempButton = document.getElementById("tempButton");
+
+const humidityButton = document.getElementById("humidityButton");
+
 searchButton.addEventListener("click",async function(){
 
     const city = cityInput.value.trim();
@@ -44,14 +52,27 @@ searchButton.addEventListener("click",async function(){
         "\nHumidity: " + forecast.Humidity + "%" +
         "\nWeather: " + forecast.Description;
 
-        // chartsContainer.innerText = "Charts\n"
         temperatureChart.src = "data:image/png;base64,"+ data.charts.temperature;
         humidityChart.src = "data:image/png;base64,"+ data.charts.humidity;
-        chartsContainer.style.display = "block";
+
+
+        chartContainer.style.display = "block";
+        tempSection.style.display = "block";
+        humiditySection.style.display = "none";
 
     }
     catch(error){
         weatherResult.innerText = "Unable to connect to the flask server. ";
         console.log(error);
     }
+});
+
+tempButton.addEventListener("click",function(){
+    tempSection.style.display = "block";
+    humiditySection.style.display = "none";
+});
+
+humidityButton.addEventListener("click", function(){
+    tempSection.style.display = "none";
+    humiditySection.style.display = "block";
 });

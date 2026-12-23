@@ -18,12 +18,24 @@
     </div>
 
     <div id="chartsContainer" style="display:none;">
-        <h2>Temperature Analysis</h2>
-        <img id="temperatureChart" alt="Daily Temperature Analysis">
 
-        <h2>Humidity Analysis</h2>
-        <img id="humidityChart" alt="Daily Humidity Analysis">
+        <div class="chart-buttons" style="margin-left: 0px;">
+            <button type="button" id = "tempButton">Temperature</button>
+            <button type="button" id = "humidityButton">Humidity</button>
+        </div>
+
+        <div id="tempSection">
+            <h2>Temperature Analysis</h2>
+            <img id="temperatureChart" alt="Daily Temperature Analysis">
+        </div>
+
+        <div id="humiditySection">
+            <h2>Humidity Analysis</h2>
+            <img id="humidityChart" alt="Daily Humidity Analysis">
+        </div>
+
     </div>
+    
 
     <script src="script.js"></script>
 </body>

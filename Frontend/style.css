@@ -1,4 +1,25 @@
 #weatherResult {
     white-space: pre-line;
     margin-top: 25px;
+    /* margin-left: 42vw; */
+}
+
+.chart-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.chart-buttons button {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: 1px solid #333;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 15px;
+}
+
+.chart-buttons button:hover {
+    background-color: #ddd;
 }
